@@ -1,0 +1,49 @@
+font "Cambria",50
+color 0,0,0:boxf
+
+	screen 0,320,53*6
+	pos 0,0 :picload "key6s.png",1
+	pos 0,53 :picload "key6s.png",1
+	pos 0,53*2 :picload "key6s.png",1
+	pos 0,53*3 :picload "key6s.png",1
+	pos 0,53*4 :picload "key1s.png",1
+	pos 0,53*5 :picload "key1s.png",1
+
+repeat 12
+	x=cnt\6 :y=cnt/6 :n=1+x+6*(1-y) :s=str(n)
+	font "Cambria",32
+	if n>9 :font "Cambria",16,1
+	if n=10 :s="Save"
+	if n=11 :s="Load"
+	if n=12 :s="Quit"
+;	color 0,0,80
+;	boxf 53*x+1,53*y+1,53*x+51+1,53*y+51+1
+	color 200,255,200
+	pos 54*x+16-7*(n>9),53*y+6+10*(n>9) :mes s
+
+	y=y+2
+	if n=10 :s="0"
+	font "Cambria",32
+	if n>10 :font "Cambria",18,1
+	if n=11 :s="Get"
+	if n=12 :s="Ret"
+;	color 0,0,80
+;	boxf 53*x+1,53*y+1,53*x+51+1,53*y+51+1
+	color 200,255,200
+	pos 54*x+16-6*(n>10),53*y+6+10*(n>10) :mes s
+
+	y=y+2
+;	color 0,0,80
+;	boxf 53*x+1,53*y+1,53*x+52+1,53*y+51+1
+loop
+font "Cambria",45
+	color 200,255,200
+	y=4
+	pos 50,53*y :mes "TITLE LIST"
+	y=5
+	pos 30,53*y :mes "GAME START"
+
+	color 0,0,0 :line 318,0,318,480
+
+	bmpsave "key.bmp"
+stop
