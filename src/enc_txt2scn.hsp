@@ -136,7 +136,7 @@
 		a=peek(cd,cnt) :if a=0 :a=255
 		poke cd,cnt,255-a
 	loop
-	bsave fnm+".scn",cd
+	bsave fnm+".scn",cd,wp+1
 	end
 
 ;Sub Functions
