@@ -1,6 +1,6 @@
 # txtavg
 A text adventure game where you can share scenarios online and play them.
-
+<pre>
 各ファイルの説明
 enc_txt2scn.exe        シナリオファイルをプレイ用にコンパイルする
 enc_scn2hex.exe        コンパイルしたファイルをWebアップ用にテキストエンコード化する
@@ -114,3 +114,4 @@ txtavg.apk             Android用シナリオプレイヤー：Webホストに�
 今のところは下記いずれかのメールアドレスにscnファイルをまとめてzip圧縮して送ってください。
 kikeroga@gmail.com
 tko_soft@yahoo.co.jp
+</pre>
