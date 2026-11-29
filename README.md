@@ -2,16 +2,15 @@
 A text adventure game where you can share scenarios online and play them.
 <pre>
 各ファイルの説明
-enc_txt2scn.exe        シナリオファイルをプレイ用にコンパイル（暗号化）する
-enc_scn2hex.exe        コンパイルしたファイルをWebアップ用にテキストエンコード化する
-testavg.exe            Windows用シナリオプレイヤー：ローカルPCにあるシナリオをテストプレイ
-txtavg.exe             Windows用シナリオプレイヤー：Webホストにあるシナリオをプレイ
-txtavg.apk             Android用シナリオプレイヤー：Webホストにあるシナリオをプレイ
+enc_txt2scn.exe        シナリオファイルをプレイ用にコンパイル（暗号化）。open.txt → open.scn に変換します。
+enc_scn2hex.exe        コンパイルしたファイルをWebアップ用にテキストエンコード。open.scn → open.hex に変換します。
+testavg.exe            オフラインWindows用シナリオプレイヤー：ローカルPCにあるシナリオ（.scn）をテストプレイ
+txtavg.exe             オンラインWindows用シナリオプレイヤー：Webホストにあるシナリオ（.hex）をプレイ
+txtavg.apk             オンラインAndroid用シナリオプレイヤー：Webホストにあるシナリオ（.hex）をプレイ
 
 シナリオの書き方
 任意のテキストエディタで文字コードはUTF-8でopen.txtというファイル名で始めてください。
 日本語でも英語でも半角でも全角でも大丈夫です。
-
 
 ■命令一覧
 覚える命令は下記わずか９個です。
@@ -115,12 +114,12 @@ txtavg.apk             Android用シナリオプレイヤー：Webホストに�
 ...
 <img width="326" height="503" alt="txtavg_httpinfo" src="https://github.com/user-attachments/assets/4eb16663-e352-4830-bf62-4c2cf4af02df" />
 
-シナリオが書けたらコンパイルしてtestavgでテストプレイしてみましょう。
+シナリオが書けたらenc_txt2scn.exeでコンパイルしてtestavgでテストプレイしてみましょう。
 コンパイルしたシナリオファイルをtestavg.exeにドラッグすると、そのシナリオファイルから遊べます。
-testavg.exeを単独実行すると自動的にopen.scnを読み込んでスタートします。
+※testavg.exeを単独で実行した場合、自動的にopen.scnを読み込んでスタートします。
   
 完成したらWebホストで共有しましょう。
-今のところは下記いずれかのメールアドレスにscnファイルをまとめてzip圧縮して送ってください。
+今のところは下記いずれかのメールアドレスに.scnまたは.hexファイルをまとめてzip圧縮して送ってください。
 kikeroga@gmail.com
 tko_soft@yahoo.co.jp
 </pre>
