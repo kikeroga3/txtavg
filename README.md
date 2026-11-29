@@ -115,3 +115,9 @@ txtavg.apk             Android用シナリオプレイヤー：Webホストに�
 kikeroga@gmail.com
 tko_soft@yahoo.co.jp
 </pre>
+
+共有されるシナリオは以下Webホスト上でタイトルごとにサブフォルダを設けて配置されます。
+
+http://txtavg.the-ninja.jp/
+
+0000～9999まで10000タイトル登録可能なので、じゃんじゃん作って送ってほしいのぜｗ
