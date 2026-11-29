@@ -107,9 +107,10 @@ txtavg.apk             Android用シナリオプレイヤー：Webホストに�
 ...
 <img width="326" height="503" alt="txtavg_httpinfo" src="https://github.com/user-attachments/assets/4eb16663-e352-4830-bf62-4c2cf4af02df" />
 
-シナリオが書けたら暗号化してtestavgでテストプレイしてみましょう。
-暗号化したシナリオファイルopen.scnをtestavg.exeにドラッグすると遊べます。
-
+シナリオが書けたらコンパイルしてtestavgでテストプレイしてみましょう。
+コンパイルしたシナリオファイルをtestavg.exeにドラッグするとそのシナリオファイルから遊べます。
+testavg.exeを単独実行すると自動的にopen.scnを読み込んでスタートします。
+  
 完成したら共有しましょう。
 今のところは下記いずれかのメールアドレスにscnファイルをまとめてzip圧縮して送ってください。
 kikeroga@gmail.com
