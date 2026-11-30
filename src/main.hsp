@@ -54,13 +54,13 @@
 		;@FLG FlgNo Val
 		if tok=6 {
 			a=peek(bf,po+1)-1 :b=peek(bf,po+2)-1 :po=po+3
-			if b>100 :flg(a)=rnd(b-100)					;乱数をセット
-			if b>90 and b<101 :flg(a)=flg(a)-(b-90)		;デクリメント
-			if b>80 and b<91 :flg(a)=flg(a)+(b-80)		;インクリメント
+			if b>30 :flg(a)=rnd(b-29)				;乱数をセット
+			if b>20 and b<31 :flg(a)=flg(a)+(b-20)	;インクリメント
+			if b>10 and b<21 :flg(a)=flg(a)-(b-10)	;デクリメント
 			if b<11 :flg(a)=b
 		}
 		if flg(a)<0 :flg(a)=0
-		if flg(a)>254 :flg(a)=254
+		if flg(a)>10 :flg(a)=10
 		;@IF FlgNo Val Label
 		if tok=7 {
 			a=peek(bf,po+1)-1 :b=peek(bf,po+2)-1 :lbn=peek(bf,po+3) :po=po+4

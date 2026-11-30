@@ -1,4 +1,3 @@
-#include "hspinet.as"		;Windows実行時のみ(Debug)
 #runtime "hsp3cl"
 
 ;シナリオソースエンコードプログラム
