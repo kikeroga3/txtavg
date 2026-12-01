@@ -11,7 +11,7 @@
 	font msgothic,12,0
 	sdim cui,40,120
 
-	sdim fnm,64 :sdim msg,5000 :sdim bf,256000
+	sdim fnm,64 :sdim msg,5000 :sdim bf,1024000
 	dim po_ret,16 :dim sel,16 :dim flg,256 :sdim svdat,5500
 	fnm="open.scn"
 	exist fnm :sz=strsize
@@ -86,7 +86,7 @@
 
 ;シナリオデコード(復元化)
 *decod
-	memset bf,0,255000,0
+	memset bf,0,1023000,0
 	bload fnm,bf :sz=strsize
 	repeat sz
 		a=peek(bf,cnt) :if a=0 :a=255

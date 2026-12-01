@@ -7,7 +7,7 @@
 
 	mes "Input *.scn filename (without extension):"
 	input fnm,32,2
-	sdim bf,256000 :bload fnm+".scn",bf :sz=strsize
+	sdim bf,1024000 :bload fnm+".scn",bf :sz=strsize
 	gosub *scn2hex
 	bsave fnm+".hex",bf2
 	end

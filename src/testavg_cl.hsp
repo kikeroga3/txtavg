@@ -4,7 +4,7 @@
 ;エンコードシナリオ実行プログラム
 #packopt name "testavg_cl"
 
-	sdim fnm,64 :sdim msg,5000 :sdim bf,256000
+	sdim fnm,64 :sdim msg,5000 :sdim bf,1024000
 	dim sel,16 :dim flg,256 :sdim svdat,5300
 
 	mes "Input *.scn filename (without extension):"
@@ -63,7 +63,7 @@
 
 ;シナリオデコード(復元化)
 *decod
-	memset bf,0,255000,0
+	memset bf,0,1023000,0
 	bload fnm,bf :sz=strsize
 	repeat sz
 		a=peek(bf,cnt) :if a=0 :a=255
