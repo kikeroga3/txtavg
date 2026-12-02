@@ -241,9 +241,8 @@
 
 ### 2. シナリオを送る
 
-現在は、以下いずれかのメールアドレス宛に、`.scn` または `.hex` ファイルをZIP形式で圧縮して送ってください。
+現在は、以下のメールアドレス宛に、`.scn` または `.hex` ファイルをZIP形式で圧縮して送ってください。
 
-- [kikeroga@gmail.com](mailto:kikeroga@gmail.com)
 - [tko_soft@yahoo.co.jp](mailto:tko_soft@yahoo.co.jp)
 
 ### 3. 公開されたシナリオを遊ぶ
@@ -275,7 +274,7 @@ Create your own scenarios, publish them on the web, and enjoy adventures created
 - Available for Windows and Android.
 - Supports both Japanese and English text.
 
-<img width="326" height="503" alt="txtavg_httpinfo" src="https://github.com/user-attachments/assets/4eb16663-e352-4830-bf62-4c2cf4af02df" />
+<img width="322" height="506" alt="txtavg_en" src="https://github.com/user-attachments/assets/63cc52f7-3eef-4173-8c4b-7c41cfb608f7" />
 
 ## Included Files
 
@@ -502,9 +501,8 @@ Use `enc_scn2hex.exe` to convert your compiled `.scn` file into `.hex` format fo
 
 ### 2. Submit Your Scenario
 
-For now, please send your `.scn` or `.hex` file in a ZIP archive to either of the following email addresses:
+For now, please send your `.scn` or `.hex` file in a ZIP archive to the following email addresses:
 
-- [kikeroga@gmail.com](mailto:kikeroga@gmail.com)
 - [tko_soft@yahoo.co.jp](mailto:tko_soft@yahoo.co.jp)
 
 ### 3. Play Online
