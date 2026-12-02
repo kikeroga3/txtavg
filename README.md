@@ -1,4 +1,5 @@
 # txtavg
+<img width="240" height="240" alt="txtavg" src="https://github.com/user-attachments/assets/75a55c8e-43d5-4961-a115-3aca4866e534" />
 
 [English](#english)
 
