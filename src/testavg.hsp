@@ -46,7 +46,7 @@
 		;@FLG FlgNo Val
 		if tok=6 {
 			a=peek(bf,po+1)-1 :b=peek(bf,po+2)-1 :po=po+3
-			if b>30 :flg(a)=rnd(b-29)				;乱数をセット
+			if b>30 and b<41 :flg(a)=rnd(b-29)		;乱数をセット
 			if b>20 and b<31 :flg(a)=flg(a)+(b-20)	;インクリメント
 			if b>10 and b<21 :flg(a)=flg(a)-(b-10)	;デクリメント
 			if b<11 :flg(a)=b
@@ -56,7 +56,10 @@
 		;@IF FlgNo Val Label
 		if tok=7 {
 			a=peek(bf,po+1)-1 :b=peek(bf,po+2)-1 :lbn=peek(bf,po+3) :po=po+4
-			if flg(a)=b :po_ret=po :gosub *lb_srch
+;			if flg(a)=b :po_ret=po :gosub *lb_srch
+			if flg(a)=b or (b>19 and b<30 and flg(a)>(b-20)) or (b>30 and b<41 and flg(a)<(b-30)) {
+				po_ret=po :gosub *lb_srch	;FlgNo=Val or FlgNo>Val or FlgNo<Val
+			}
 		}
 		;@RUN Filename
 		if tok=8 :p1=po+1 :getstr fnm,bf,p1 :goto *restat
