@@ -434,44 +434,45 @@ A label name can be any combination of half-width alphanumeric characters placed
 Here is a simple example inspired by the classic text adventure game **Mystery House**.
 
 ```
-◇◇◇ ミステリーハウス ◇◇◇
+◇◇◇ MYSTERY HOUSE ◇◇◇
 ＊Start
---- 家の外 ---
-目の前にヴィクトリア風の荒れ果てた屋敷がある。
-あなたは今その前に立っている。
-1:玄関に行く　2:考える　3:帰る
+--- Outside the House ---
+Before you stands a dilapidated Victorian mansion.
+You are standing right in front of it.
+1: Go to the front door　2: Think　3: Go home
 @SEL Lb00
 @SEL Think
 @SEL Owari
 @INP
 
 ＊Think
-あなたはある日突然、謎の人物から届いた招待状で、
-この館に招かれた。怪しいとは思ったが興味をひかれて
-ここまでやってきたのだ。
+One day, you suddenly received an invitation from a mysterious stranger,
+inviting you to this mansion.
+You thought it was suspicious, but curiosity got the better of you,
+and you came all the way here.
 @INP
 @JMP Start
 
 ＊Lb00
---- 玄関 ---
-玄関の前にきた。
-1:ドアを開ける　2:ノックする　3:はなれる
+--- Front Entrance ---
+You have arrived at the front entrance.
+1: Open the door　2: Knock　3: Step away
 @SEL Lb01
 @SEL Knock
 @SEL Start
 @INP
 
 ＊Knock
-返事はない。
+There is no answer.
 @JMP Lb00
 
 ＊Lb01
---- エントランス・ホール ---
-ドアを開けて中に入ると、後ろで鍵の閉まる音がした。
-戻ってノブをまわしてみたがドアはもう開かない。
-気配を感じて振り返るとホールの中央に数人の男女が
-立っている。
-1:あたりをみる　2:話す
+--- Entrance Hall ---
+As you open the door and step inside, you hear it lock behind you.
+You turn back and try the doorknob, but the door will no longer open.
+Sensing something, you turn around and see several men and women
+standing in the middle of the hall.
+1: Look around　2: Talk to them
 @SEL Lb03
 @SEL Lb02
 @INP
