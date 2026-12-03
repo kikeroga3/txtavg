@@ -72,7 +72,7 @@
 メモを読んでみると
 "この舘には高価な宝石が隠されている。最初に見つけた
 奴の物だ"と書かれている。
-@IF 0 1 Entrance
+@JE 0 1 Entrance
 @INP
 顔を上げると、早くも７人は消え失せていた。
 どうやら誰もこのメモを読んでいなかったようだ。
@@ -94,12 +94,12 @@
 @INP
 
 *Kichin-W
-@IF 5 1 Mori
+@JE 5 1 Mori
 カギがかかっている。
 @JMP Kichin
 
 *Reizo
-@IF 1 1 Non
+@JE 1 1 Non
 冷蔵庫の中に水差しがあった。空だったので水を汲む。
 @INP
 おや？流しに何か落ちている。バターナイフだ。
@@ -109,15 +109,15 @@
 @JMP Kichin
 
 *Todana
-@IF 2 1 Non
+@JE 2 1 Non
 戸棚の中にマッチをみつけた。
 @FLG 2 1
 @JMP Kichin
 
 *Gas
-@IF 4 1 Pantry
+@JE 4 1 Pantry
 火がつかない。ガスが供給されてないようだ。
-@IF 3 0 Kichin
+@JE 3 0 Kichin
 ガス台の下の扉を開けてみると配管が取り外されていた。
 奥の壁は漆喰が破れてレンガが露出している。
 @INP
@@ -142,8 +142,8 @@
 @INP
 
 *Lights
-@IF 5 1 Key-1
-@IF 2 1 Fire
+@JE 5 1 Key-1
+@JE 2 1 Fire
 マッチをもっていない。
 @JMP Dining
 
@@ -151,7 +151,7 @@
 マッチでローソクに火をつけた。
 しかし、なんと引火して床に燃え広がってしまった！
 @INP
-@IF 1 1 Mizu
+@JE 1 1 Mizu
 あなたは燃え盛る炎から逃れられず焼け死んでしまった...
 Game Over...
 @INP
@@ -171,13 +171,13 @@ Game Over...
 @JMP Dining
 
 *Genkan
-@IF 5 1 Genkan-2
+@JE 5 1 Genkan-2
 ノブをまわしてみましたがドアはもう開かない。
 @JMP Entrance
 
 *Genkan-2
 ドアは食堂でみつけたカギで開いた。
-@IF 20 1 HappyEnd
+@JE 20 1 HappyEnd
 しかし、外に出ようとした瞬間！
 突然ナイフが飛んできて、あなたの胸に突き刺さった！
 Game Over...
@@ -185,7 +185,7 @@ Game Over...
 @JMP Owari
 
 *Uraniwa
-@IF 0 1 Uraniwa-2
+@JE 0 1 Uraniwa-2
 --- 裏庭 ---
 垣根に囲まれた裏庭に出た。北にドア、東に木戸がある。
 1:北　2:東
@@ -210,8 +210,8 @@ Game Over...
 @JMP Uraniwa-2
 
 *Cemetery
-@IF 7 2 Cemetery-3
-@IF 6 1 Cemetery-2
+@JE 7 2 Cemetery-3
+@JE 6 1 Cemetery-2
 *Cemetery-3
 --- 墓地 ---
 垣根に囲まれた墓地に出た。北、西に木戸がある。
@@ -238,7 +238,7 @@ Game Over...
 @JMP Cemetery-2
 
 *Shovel
-@IF 7 1 Shovel-2
+@JE 7 1 Shovel-2
 シャベルに手をのばすとジョーイが邪魔をして取れない。
 @FLG 7 1
 @JMP Cemetery-2
@@ -246,7 +246,7 @@ Game Over...
 *Shovel-2
 強引にシャベルを取ろうとすると、
 ジョーイが恐ろしい形相で襲いかかってきた。
-@IF 1 1 Shovel-3
+@JE 1 1 Shovel-3
 あなたは首を絞められ、意識が遠くなっていく...
 Game Over...
 @INP
@@ -303,7 +303,7 @@ Game Over...
 @INP
 
 *Bedroom
-@IF 9 0 Bedroom-2
+@JE 9 0 Bedroom-2
 --- 大寝室 ---
 西、東にドアがある。ダブルベッドがある。
 1:西　2:東　3:寝る
@@ -323,7 +323,7 @@ Game Over...
 @JMP Bedroom
 
 *Cubicle
-@IF 6 1 Cubicle-2
+@JE 6 1 Cubicle-2
 --- 小寝室 ---
 西にドアがある。簡易ベッドがある。
 1:西　2:寝る
@@ -376,7 +376,7 @@ Game Over...
 @JMP Shosai
 
 *Bath
-@IF 8 1 Bath-2
+@JE 8 1 Bath-2
 --- 風呂場 ---
 西に今入ってきたドアがある。
 室内には洗面台、シャワー、バスタブがある。
@@ -401,7 +401,7 @@ Game Over...
 @JMP Bath
 
 *Bathtub
-@IF 11 1 Bathtub-2
+@JE 11 1 Bathtub-2
 バスタブは空っぽだ。
 @JMP Bath
 
@@ -428,7 +428,7 @@ Game Over...
 @JMP Bath-2
 
 *Kidsroom
-@IF 12 1 Kidsroom-2
+@JE 12 1 Kidsroom-2
 --- 子供部屋 ---
 西、東にドアがある。
 1:西　2:東
@@ -468,8 +468,8 @@ Game Over...
 @JMP Nursery
 
 *Yaneura
-@IF 14 1 Yaneura-3
-@IF 3 1 Yaneura-2
+@JE 14 1 Yaneura-3
+@JE 3 1 Yaneura-2
 --- 屋根裏 ---
 西にドアがある。下におりるハシゴがある。
 金槌が落ちている。
@@ -513,9 +513,9 @@ Game Over...
 
 *Box
 箱にはカギがかかっている。
-@IF 15 0 Closet
+@JE 15 0 Closet
 地下室でみつけたカギで開けることができた。
-@IF 16 1 Box-2
+@JE 16 1 Box-2
 中には強力な武器が入っていた。
 ピストルを手に入れた！
 @FLG 16 1
@@ -535,7 +535,7 @@ Game Over...
 @INP
 
 *Basement
-@IF 13 1 Basement-2
+@JE 13 1 Basement-2
 --- 地下室 ---
 上り階段があり、一方の壁に大きな穴が開いている。
 机が一つだけ置いてある、暗くて湿っぽい部屋だ。
@@ -548,7 +548,7 @@ Game Over...
 @INP
 
 *Desk
-@IF 15 1 Desk-2
+@JE 15 1 Desk-2
 机の上にカギがある。あなたはそれを取った。
 @FLG 15 1
 @INP
@@ -581,8 +581,8 @@ Game Over...
 
 *Koke
 壁一面が苔に覆われている。
-@IF 10 0 Basement
-@IF 18 1 Koke-2
+@JE 10 0 Basement
+@JE 18 1 Koke-2
 タオルで苔を拭い取ってみると、壁の漆喰が破れている
 部分が現れた。
 レンガがはめ込まれているので、取り外してみると...
@@ -607,7 +607,7 @@ Game Over...
 @INP
 
 *Pinus
-@IF 4 0 Mori
+@JE 4 0 Mori
 --- 森 ---
 木々が生い茂る森の中に出た。目の前に大きな松の木が
 あり、北側にはトンネルがある。
@@ -674,9 +674,9 @@ Game Over...
 @INP
 
 *Secret
-@IF 17 0 Secret-2
-@IF 18 0 Secret-2
-@IF 20 1 Secret-2
+@JE 17 0 Secret-2
+@JE 18 0 Secret-2
+@JE 20 1 Secret-2
 --- 隠し部屋 ---
 床に屋根裏部屋に入る開き戸がある。
 床にメモが落ちている。
@@ -715,7 +715,7 @@ Game Over...
 @JMP Owari
 
 *Atk-Knife
-@IF 1 0 NotHave
+@JE 1 0 NotHave
 バターナイフで応戦したが間に合わず、刺し殺されて
 しまった...
 Game Over...
@@ -723,7 +723,7 @@ Game Over...
 @JMP Owari
 
 *Atk-Hammer
-@IF 3 0 NotHave
+@JE 3 0 NotHave
 金槌で応戦しデイジーの鎖骨を砕いたが、
 あなたも致命傷を受けてしまった...　遠のく意識の中、
 デイジーがとどめを刺しに迫るのが見えた。
@@ -732,7 +732,7 @@ Game Over...
 @JMP Owari
 
 *Atk-Shovel
-@IF 7 2 Aiuchi
+@JE 7 2 Aiuchi
 @JMP NotHave
 *Aiuchi
 シャベルを振りおろしデイジーの頭を砕いたが、
@@ -743,7 +743,7 @@ Game Over...
 @JMP Owari
 
 *Atk-Pistol
-@IF 16 0 NotHave
+@JE 16 0 NotHave
 すばやくピストルを取り出し、彼女の胸を撃ち抜いた！
 デイジーは声もなく絶命し、もんどりうって屋根から
 転げ落ちていった。

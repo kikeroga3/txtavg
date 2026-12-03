@@ -83,29 +83,14 @@
 		mes "Jump:5 "+(1+id)
 	}
 
-	if tok="@FLG" {
-		p1=po+5 :gosub *get_str :po=po+5+p2
-		gosub *strval :p(1)=stat+1
-		p1=po+1 :gosub *get_str :po=po+1+p2
-		gosub *strval :p(2)=stat+1
-		p(0)=6 :pc=3 :mes "Flag:6 "+p(1)+" "+p(2)
-	}
+	if tok="@FLG" :b=0 :gosub *flg_set
+	if tok="@DEC" :b=10 :gosub *flg_set
+	if tok="@INC" :b=20 :gosub *flg_set
+	if tok="@RND" :b=30 :gosub *flg_set
 
-	if tok="@IF " {
-		p1=po+4 :gosub *get_str :po=po+4+p2
-		gosub *strval :p(1)=stat+1
-		p1=po+1 :gosub *get_str :po=po+1+p2
-		gosub *strval :p(2)=stat+1
-		p1=po+1 :gosub *get_str :po=po+1+p2
-		a=0
-		repeat ids
-			if lb(cnt)=s1 :a=1 :id=cnt :break
-		loop
-		if a=1 {
-			p(3)=1+id
-		}
-		p(0)=7 :pc=4 :mes "If:7 "+p(1)+" "+p(2)+" "+p(3)
-	}
+	if tok="@JE " :b=0 :gosub *if_jmp
+	if tok="@JG " :b=20 :gosub *if_jmp
+	if tok="@JL " :b=30 :gosub *if_jmp
 
 	if tok="@RUN" {
 		po=po+5 :p(0)=8 :pc=1
@@ -139,6 +124,28 @@
 	end
 
 ;Sub Functions
+
+*flg_set
+	p1=po+5 :gosub *get_str :po=po+5+p2
+	gosub *strval :p(1)=stat+1
+	p1=po+1 :gosub *get_str :po=po+1+p2
+	gosub *strval :p(2)=stat+1+b
+	p(0)=6 :pc=3 :mes "Flag:6 "+p(1)+" "+p(2)
+	return
+
+*if_jmp
+	p1=po+4 :gosub *get_str :po=po+4+p2
+	gosub *strval :p(1)=stat+1
+	p1=po+1 :gosub *get_str :po=po+1+p2
+	gosub *strval :p(2)=stat+1+b
+	p1=po+1 :gosub *get_str :po=po+1+p2
+	a=0
+	repeat ids
+		if lb(cnt)=s1 :a=1 :id=cnt :break
+	loop
+	if a=1 :p(3)=1+id
+	p(0)=7 :pc=4 :mes "If:7 "+p(1)+" "+p(2)+" "+p(3)
+	return
 
 ;指定位置から指定の長さの文字列を取り出す
 *str_mid
