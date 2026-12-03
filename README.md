@@ -39,7 +39,7 @@
 
 ### 2. 命令一覧
 
-覚える命令は、わずか **9個**！
+覚える命令は、わずか **13個**！
 
 #### `@END`
 
@@ -76,16 +76,6 @@
 - フラグ番号：`0～249`（全250個）
 - フラグの値：`0～10`
 
-**特殊指定**
-
-| 指定値     | 動作                   |
-| ------- | -------------------- |
-| `11～20` | 1の位の数値分だけデクリメント（減算）  |
-| `21～30` | 1の位の数値分だけインクリメント（加算） |
-| `31～40` | 0～10の乱数をセット          |
-
-※フラグの値は常に `0～10` の範囲内に収まります。
-
 **使用例**
 
 ```
@@ -94,56 +84,81 @@
 
 フラグ13に `1` をセットします。
 
-```
-@FLG 13 37
-```
+#### `@DEC` フラグ番号 値
 
-フラグ13に `0～7` の乱数をセットします。
+指定したフラグから値分だけ減算。
+
+**使用例**
 
 ```
-@FLG 13 15
+@DEC 13 5
 ```
 
 フラグ13から `5` を減算します。
 
+#### `@INC` フラグ番号 値
+
+指定したフラグに値分だけ加算。
+
+※フラグの値は常に `0～10` の範囲内に収まります。
+
+**使用例**
+
 ```
-@FLG 13 21
+@INC 13 1
 ```
 
 フラグ13に `1` を加算します。
 
-#### `@IF` フラグ番号 値 ラベル名
+#### `@RND` フラグ番号 値
+
+指定したフラグに0～10の乱数をセット。
+
+**使用例**
+
+```
+@RND 13 7
+```
+
+フラグ13に `0～7` の乱数をセットします。
+
+#### `@JE` フラグ番号 値 ラベル名
 
 フラグの値を判定し、条件が成立した場合に指定したラベルへジャンプします。
 
 ※ラベル名は `＊` を付けずに指定します。
 
-**特殊指定**
-
-| 指定値     | 比較条件         |
-| ------- | ------------ |
-| `20～29` | フラグの値 ＞ 0～9  |
-| `31～40` | フラグの値 ＜ 1～10 |
-
 **使用例**
 
 ```
-@IF 3 1 Signavio
+@JE 3 1 Signavio
 ```
 
 フラグ3の値が `1` なら、ラベル `＊Signavio` へジャンプします。
 
+#### `@JG` フラグ番号 値 ラベル名
+
+フラグの値が指定値よりも大きい場合にラベルへジャンプします。
+
+**使用例**
+
 ```
-@IF 6 23 Signavio
+@JG 6 3 LeanIX
 ```
 
-フラグ6の値が `3` より大きければ、ラベル `＊Signavio` へジャンプします。
+フラグ6の値が `3` より大きければ、ラベル `＊LeanIX` へジャンプします。
+
+#### `@JL` フラグ番号 値 ラベル名
+
+フラグの値が指定値よりも小さい場合にラベルへジャンプします。
+
+**使用例**
 
 ```
-@IF 9 37 Signavio
+@JL 9 7 Joule
 ```
 
-フラグ9の値が `7` より小さければ、ラベル `＊Signavio` へジャンプします。
+フラグ9の値が `7` より小さければ、ラベル `＊Joule` へジャンプします。
 
 #### `@RUN` ファイル名
 
@@ -298,7 +313,7 @@ Use any text editor to create a file named `open.txt`.
 
 ### 2. Scenario Commands
 
-There are only **9 commands** to learn!
+There are only **13 commands** to learn!
 
 #### `@END`
 
@@ -335,16 +350,6 @@ Sets a value to a flag.
 - Flag numbers: `0` to `249` (250 flags in total).
 - Flag values: `0` to `10`.
 
-**Special values:**
-
-| Value     | Operation                       |
-| --------- | ------------------------------- |
-| `11`–`20` | Decrement by 1–10 (subtract)    |
-| `21`–`30` | Increment by 1–10 (add)         |
-| `31`–`40` | Set a random value from 0 to 10 |
-
-Flag values are always limited to the range of `0` to `10`.
-
 **Examples:**
 
 ```
@@ -353,56 +358,81 @@ Flag values are always limited to the range of `0` to `10`.
 
 Sets flag 13 to `1`.
 
-```
-@FLG 13 37
-```
+#### `@DEC` FlagNumber Value
 
-Sets flag 13 to a random value from `0` to `7`.
+Decrement by 1–10 (subtract).
+
+**Examples:**
 
 ```
-@FLG 13 15
+@DEC 13 5
 ```
 
 Subtracts `5` from flag 13.
 
+#### `@INC` FlagNumber Value
+
+Increment by 1–10 (add).
+
+**Examples:**
+
 ```
-@FLG 13 21
+@INC 13 1
 ```
 
 Adds `1` to flag 13.
 
-#### `@IF` FlagNumber Value LabelName
+Flag values are always limited to the range of `0` to `10`.
+
+#### `@RND` FlagNumber Value
+
+Set a random value from 0 to 10.
+
+**Examples:**
+
+```
+@RND 13 7
+```
+
+Sets flag 13 to a random value from `0` to `7`.
+
+#### `@JE` FlagNumber Value LabelName
 
 Checks the value of a flag and jumps to the specified label if the condition is true.
 
 **Note:** Specify the label name without the `＊` character.
 
-**Special values:**
-
-| Value     | Condition         |
-| --------- | ----------------- |
-| `20`–`29` | Flag value > 0–9  |
-| `31`–`40` | Flag value < 1–10 |
-
 **Examples:**
 
 ```
-@IF 3 1 Signavio
+@JE 3 1 Signavio
 ```
 
 If flag 3 is equal to `1`, jumps to `*Signavio`.
 
+#### `@JG` FlagNumber Value LabelName
+
+Flag value > 0–9.
+
+**Examples:**
+
 ```
-@IF 6 23 Signavio
+@JG 6 3 LeanIX
 ```
 
-If flag 6 is greater than `3`, jumps to `*Signavio`.
+If flag 6 is greater than `3`, jumps to `*LeanIX`.
+
+#### `@JL` FlagNumber Value LabelName
+
+Flag value < 1–10.
+
+**Examples:**
 
 ```
-@IF 9 37 Signavio
+@JL 9 7 Joule
 ```
 
-If flag 9 is less than `7`, jumps to `*Signavio`.
+If flag 9 is less than `7`, jumps to `*Joule`.
 
 #### `@RUN` FileName
 
