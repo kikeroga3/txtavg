@@ -7,8 +7,11 @@
 	sdim fnm,64 :sdim msg,5000 :sdim bf,1024000
 	dim sel,16 :dim flg,256 :sdim svdat,5300
 
-	mes "Input *.scn filename (without extension):"
-	input fnm,,2 :fnm=fnm+".scn"
+	fnm=dir_cmdline
+	if strlen(fnm)<3 {
+		mes "Input *.scn filename (without extension):"
+		input fnm,,2 :fnm=fnm+".scn"
+	}
 	exist fnm :if strsize<5 :fnm="open.scn"
 
 *restat

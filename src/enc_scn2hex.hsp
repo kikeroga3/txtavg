@@ -3,11 +3,18 @@
 ;バイナリ→テキスト(16進文字列)変換プログラム
 #packopt name "enc_scn2hex"
 
-	sdim fnm,64
+	sdim fnm,64 :sdim bf,1024000
 
-	mes "Input *.scn filename (without extension):"
-	input fnm,32,2
-	sdim bf,1024000 :bload fnm+".scn",bf :sz=strsize
+	fnm=dir_cmdline
+	fnm=strtrim(fnm,0,' ') :fnm=strtrim(fnm,0,'"')
+	fnm=getpath(fnm,9)
+
+	if strlen(fnm)<3 {
+		mes "Input *.scn filename (without extension):"
+		input fnm,32,2
+	}
+	bload fnm+".scn",bf :sz=strsize
+
 	gosub *scn2hex
 	bsave fnm+".hex",bf2
 	end

@@ -3,11 +3,17 @@
 ;シナリオソースエンコードプログラム
 #packopt name "enc_txt2scn"
 
-	sdim fnm,64
+	sdim fnm,64 :sdim bf,1024000
 
-	mes "Input Scnario source filename (without extension):"
-	input fnm,32,2
-	sdim bf,1024000 :bload fnm+".txt",bf :sz=strsize
+	fnm=dir_cmdline
+	fnm=strtrim(fnm,0,' ') :fnm=strtrim(fnm,0,'"')
+	fnm=getpath(fnm,9)
+
+	if strlen(fnm)<3 {
+		mes "Input Scnario source filename (without extension):"
+		input fnm,32,2
+	}
+	bload fnm+".txt",bf :sz=strsize
 
 ;ラベル一覧
 	po=0 :id=0 :sdim lb,32,255
