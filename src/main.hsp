@@ -6,6 +6,10 @@
 #packopt xsize 320		; 横サイズ
 #packopt ysize 480		; 縦サイズ
 
+	; Androidビルド時は以下2行をコメントアウトすること
+;	ys=ginfo_dispy*9/10 :xs=ys*2/3 :screen 0,xs,ys
+;	viewcalc vptype_2d,double(xs)/320,double(ys)/480,0.0
+
 	;Dish用に追加
 	celload "keymap.png",1 :celdiv 1,320,106
 	font msgothic,12,0
