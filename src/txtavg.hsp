@@ -29,6 +29,7 @@
 	sdim home,500 :bload "home.txt",home
 	gosub *title_menu
 
+	randomize
 *restat
 	gosub *decod :po=0 :po_ret=po :sl=0 :bg=0
 *main

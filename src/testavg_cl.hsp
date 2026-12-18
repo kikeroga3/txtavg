@@ -14,6 +14,7 @@
 	}
 	exist fnm :if strsize<5 :fnm="open.scn"
 
+	randomize
 *restat
 	gosub *decod :po=0 :po_ret=po :sl=0
 *main
