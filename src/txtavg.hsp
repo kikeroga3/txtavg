@@ -310,7 +310,7 @@
 			url=home+strf("%04d",n)+"/"+scn(cnt+1)+".hex"
 			gosub *web_get :gosub *hex2bin
 			bsave scn(cnt+1)+".scn",bf,sz
-			if cnt\45=0 :cui(22)=cui(23)		;DL Progress
+			if cnt\50=0 :cui(22)=cui(23)		;DL Progress
 			cui(22)=cui(22)+"." :gosub *put_msg	;
 		loop
 		goto *title_menu
