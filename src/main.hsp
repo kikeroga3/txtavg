@@ -13,7 +13,7 @@
 	;Dish用に追加
 	celload "keymap.png",1 :celdiv 1,320,106
 	font msgothic,12,0
-	sdim cui,40,120
+	sdim cui,64,120
 
 	sdim fnm,64 :sdim msg,5000 :sdim bf,1024000
 	dim po_ret,16 :dim sel,16 :dim flg,256 :sdim svdat,5500
@@ -302,7 +302,7 @@
 	if a=12 :goto *title_menu
 	;シナリオファイル取得(Get)
 	if a=11 {
-		cui(22)=cui(22)+" Get"
+		cui(23)=cui(22)+" Get "
 ;		n=int(s) :split lst(n),",",scn :c=stat-1
 		n=int(s) :gosub *splits
 		bsave "title.txt",scn(0),strlen(scn(0))
@@ -310,6 +310,8 @@
 			url=home+strf("%04d",n)+"/"+scn(cnt+1)+".hex"
 			gosub *web_get :gosub *hex2bin
 			bsave scn(cnt+1)+".scn",bf,sz
+			if cnt\45=0 :cui(22)=cui(23)		;DL Progress
+			cui(22)=cui(22)+"." :gosub *put_msg	;
 		loop
 		goto *title_menu
 	}
