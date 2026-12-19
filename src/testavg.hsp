@@ -3,6 +3,7 @@
 
 ;エンコードシナリオ実行プログラム
 #packopt name "testavg"
+#packopt icon "txtavg32.ico"
 #packopt xsize 320		; 横サイズ
 #packopt ysize 480		; 縦サイズ
 

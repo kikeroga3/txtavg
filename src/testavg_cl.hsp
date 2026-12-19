@@ -3,6 +3,7 @@
 
 ;エンコードシナリオ実行プログラム
 #packopt name "testavg_cl"
+#packopt icon "txtavg32.ico"
 
 	sdim fnm,64 :sdim msg,5000 :sdim bf,1024000
 	dim sel,16 :dim flg,256 :sdim svdat,5300
